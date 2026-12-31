@@ -39,6 +39,10 @@ A feature with only system settings publishes just `flake.nixosModules.foo`.
 - When machines differ, publish a shared `foo` plus `fooLaptop` and `fooDesktop` that import it, with options for the differences (see `features/waybar/`).
 - `modules/system/` is the base both hosts share, gathered by `flake.nixosModules.system`.
 
+## Git
+
+Agents only stage changes (`git add`). Commit, create a branch or work on a separate branch only when the user asks for it. After finishing a task, you may ask whether the user wants you to commit it.
+
 ## Testing
 
 **Do not build to check your changes** (`nixos-rebuild build`, `nix build`, `nix-build`). The user runs `nixos-rebuild switch` anyway, so a build of yours would be a second one. The user always builds and reports any errors back; say that your change has not been built.
