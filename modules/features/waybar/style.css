@@ -1,0 +1,200 @@
+/* ~/.config/waybar/style.css
+ * Solarized — as cores vêm de solarized.css (link para solarized-dark.css
+ * ou solarized-light.css, trocado pelo script themeset).
+ */
+
+@import url("solarized.css");
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background-color: @bg;
+    color: @fg_emph;
+    border-bottom: 1px solid @bg_hl;
+}
+
+tooltip {
+    background-color: @bg_hl;
+    border: 1px solid @comment;
+}
+
+tooltip label {
+    color: @fg_emph;
+    padding: 2px 4px;
+}
+
+/* ---------- Workspaces (niri/workspaces) ---------- */
+
+/* o tema GTK dá uma largura mínima aos botões e o módulo do niri alinha o
+ * número à esquerda dentro dela; sem largura mínima o número fica centralizado */
+#workspaces button {
+    min-width: 0;
+    padding: 0 5px;
+    background: transparent;
+    color: @fg;
+}
+
+#workspaces button:hover {
+    background: @bg_hl;
+    color: @fg_emph;
+}
+
+#workspaces button.empty {
+    color: @comment;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @bg;
+}
+
+/* precisa vir depois de .empty para vencer quando o workspace ativo está vazio */
+#workspaces button.active,
+#workspaces button.active:hover {
+    background-color: @cyan;
+    color: @bg;
+    font-weight: bold;
+}
+
+/* ---------- Módulos em geral ---------- */
+
+#clock,
+#mpris,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#wireplumber,
+#battery,
+#custom-theme,
+#tray {
+    padding: 0 10px;
+    color: @fg_emph;
+    border-left: 1px solid @bg_hl;
+    border-bottom: 2px solid transparent;
+}
+
+/* ---------- Cor de destaque por módulo (texto + sublinhado) ---------- */
+
+#clock {
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+#mpris.playing {
+    color: @magenta;
+    border-bottom-color: @magenta;
+}
+
+#mpris.paused {
+    color: @comment;
+    border-bottom-color: @comment;
+}
+
+#cpu {
+    color: @orange;
+    border-bottom-color: @orange;
+}
+
+#memory {
+    color: @violet;
+    border-bottom-color: @violet;
+}
+
+#network {
+    color: @cyan;
+    border-bottom-color: @cyan;
+}
+
+#bluetooth {
+    color: @blue;
+    border-bottom-color: @blue;
+}
+
+#wireplumber {
+    color: @magenta;
+    border-bottom-color: @magenta;
+}
+
+#battery {
+    color: @green;
+    border-bottom-color: @green;
+}
+
+#custom-theme {
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+#tray {
+    border-bottom-color: @comment;
+}
+
+/* ---------- Estados ---------- */
+
+#cpu.warning,
+#memory.warning,
+#battery.warning:not(.charging) {
+    color: @yellow;
+    border-bottom-color: @yellow;
+}
+
+#cpu.critical,
+#memory.critical {
+    color: @red;
+    border-bottom-color: @red;
+}
+
+#network.disconnected {
+    color: @red;
+    border-bottom-color: @red;
+}
+
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled,
+#wireplumber.muted {
+    color: @comment;
+    border-bottom-color: @comment;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @bg;
+    background-color: @green;
+}
+
+@keyframes blink {
+    to {
+        background-color: @red;
+        color: @bg;
+    }
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+    border-bottom-color: @red;
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* ---------- Tray ---------- */
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

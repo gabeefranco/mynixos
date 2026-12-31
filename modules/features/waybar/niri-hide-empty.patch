@@ -1,0 +1,22 @@
+commit 8b1e5740634093b89582d9708981aeb37b8f09ab
+Author: cebem1nt <mineewarik@gmail.com>
+Date:   Tue Mar 31 17:49:30 2026 -0300
+
+    niri/workspaces: feature - add "hide-empty" config option (#4965)
+
+diff --git a/src/modules/niri/workspaces.cpp b/src/modules/niri/workspaces.cpp
+index 3e8a432e..97d15215 100644
+--- a/src/modules/niri/workspaces.cpp
++++ b/src/modules/niri/workspaces.cpp
+@@ -114,6 +114,11 @@ void Workspaces::doUpdate() {
+         button.show();
+       else
+         button.hide();
++    } else if (config_["hide-empty"].asBool()) {
++      if (ws["active_window_id"].isNull() && !ws["is_focused"].asBool())
++          button.hide();
++      else
++          button.show();
+     } else {
+       button.show();
+     }
