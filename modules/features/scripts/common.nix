@@ -311,7 +311,7 @@
       "scripts/themeset" = script ''
       #!/bin/sh
       # themeset dark|light|toggle|status — troca o tema Solarized do shell, nvim, Xresources,
-      # alacritty, quickshell, waybar, niri, fuzzel, tmux, LibreWolf, GTK e Qt.
+      # alacritty, quickshell, waybar, niri, fuzzel, tmux, mpv, qimgv, LibreWolf, GTK e Qt.
 
       current=$(cat "$HOME/.config/nvim/theme" 2>/dev/null)
 
@@ -334,6 +334,8 @@
       ln -sf "$HOME/.config/fuzzel/solarized-$theme.ini" "$HOME/.config/fuzzel/theme.ini"
       ln -sf "$HOME/.config/tmux/solarized-$theme.conf" "$HOME/.config/tmux/theme.conf"
       ln -sf "$HOME/.config/kde/solarized-$theme.colors" "$HOME/.config/kdeglobals"
+      ln -sf "$HOME/.config/mpv/solarized-$theme.conf" "$HOME/.config/mpv/theme.conf"
+      ln -sf "$HOME/.config/qimgv/solarized-$theme.conf" "$HOME/.config/qimgv/theme.conf"
 
       # preferência claro/escuro do sistema (GTK, portal e páginas web)
       ${dconf} write /org/gnome/desktop/interface/color-scheme "'prefer-$theme'"

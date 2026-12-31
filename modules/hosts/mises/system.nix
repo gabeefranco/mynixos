@@ -17,6 +17,7 @@
       devenv
       toolchains
       apps
+      media
       services
       fonts
       rgb

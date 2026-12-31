@@ -19,6 +19,7 @@
       devenv
       toolchains
       apps
+      media
       services
       fonts
       scriptsCommon
