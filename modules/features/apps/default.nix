@@ -7,9 +7,10 @@
     # trash, and mounting drives and phones, in pcmanfm
     services.gvfs.enable = true;
 
-    # open folders (e.g. from the browser's downloads) in pcmanfm
+    # open folders (e.g. from the browser's downloads) in pcmanfm, PDFs in Okular
     xdg.mime.defaultApplications = {
       "inode/directory" = "pcmanfm.desktop";
+      "application/pdf" = "okularApplication_pdf.desktop";
       "text/html" = "librewolf.desktop";
       "application/xhtml+xml" = "librewolf.desktop";
       "x-scheme-handler/http" = "librewolf.desktop";
