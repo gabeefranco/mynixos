@@ -22,18 +22,28 @@ PanelWindow {
         anchors.rightMargin: 8
 
         Row {
+            id: left
+
             anchors.left: parent.left
             height: parent.height
             spacing: Theme.spacing
 
-            Workspaces { output: bar.screen.name }
-            Clock {}
-            NotificationsChip {}
-            KdeConnectChip {}
-            Media {}
+            Workspaces { id: workspaces; output: bar.screen.name }
+            Clock { id: clock }
+            NotificationsChip { id: notifications }
+            KdeConnectChip { id: kdeconnect }
+            JobsChip { id: jobs }
+            // gets what the other chips leave free, so the sides never overlap
+            Media {
+                room: left.parent.width - right.width - Theme.spacing
+                    - [workspaces, clock, notifications, kdeconnect, jobs]
+                        .reduce((sum, chip) => sum + (chip.visible ? chip.width + Theme.spacing : 0), 0)
+            }
         }
 
         Row {
+            id: right
+
             anchors.right: parent.right
             height: parent.height
             spacing: Theme.spacing

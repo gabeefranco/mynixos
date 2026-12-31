@@ -70,7 +70,8 @@ PanelWindow {
                     performance: performance,
                     media: media,
                     notifications: notifications,
-                    kdeconnect: kdeconnect
+                    kdeconnect: kdeconnect,
+                    jobs: jobs
                 })[Popouts.name] ?? null
             }
         }
@@ -87,4 +88,5 @@ PanelWindow {
     Component { id: media; MediaPopout {} }
     Component { id: notifications; NotificationsPopout {} }
     Component { id: kdeconnect; KdeConnectPopout {} }
+    Component { id: jobs; JobsPopout {} }
 }

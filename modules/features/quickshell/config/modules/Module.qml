@@ -9,6 +9,7 @@ MouseArea {
     property string icon: ""
     property string text: ""
     property string popout: ""  // menu opened by a left click
+    property real maxTextWidth: 0  // cut longer text with "…"; 0 is no limit
     property color accent: Theme.inkColor
     property color fill: Theme.surface
     property color iconColor: accent
@@ -63,6 +64,8 @@ MouseArea {
             anchors.verticalCenter: parent.verticalCenter
             visible: text !== ""
             text: module.text
+            width: module.maxTextWidth > 0 ? Math.min(implicitWidth, module.maxTextWidth) : implicitWidth
+            elide: Text.ElideRight
             color: module.textColor
         }
     }

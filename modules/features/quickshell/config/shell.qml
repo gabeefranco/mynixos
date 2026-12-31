@@ -44,6 +44,12 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
+        LauncherWindow {}
+    }
+
+    Variants {
+        model: Quickshell.screens
+
         Toasts {
             barShown: root.shown
         }

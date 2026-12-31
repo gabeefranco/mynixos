@@ -2,7 +2,6 @@
   flake.homeModules.niri = {config, lib, pkgs, ...}:
   let
     niri = lib.getExe config.programs.niri.package;
-    fuzzel = lib.getExe pkgs.fuzzel;
     alacritty = lib.getExe pkgs.alacritty;
     librewolf = lib.getExe config.programs.librewolf.finalPackage;
     pcmanfm = lib.getExe pkgs.pcmanfm;
@@ -10,6 +9,7 @@
     slurp = lib.getExe pkgs.slurp;
     grim = lib.getExe pkgs.grim;
     wlCopy = lib.getExe' pkgs.wl-clipboard "wl-copy";
+    qs = lib.getExe config.programs.quickshell.package;
   in {
     programs.niri.config = lib.mkOrder 900 (with inputs.niri.lib.kdl; [
       # Key bindings
@@ -19,9 +19,13 @@
           (leaf "spawn" [ "${niri}" "msg" "action" "load-config-file" ])
         ])
 
-        # menu, terminal, browser and files
+        # the bar's launcher (apps, or "$" commands), terminal, browser and files
         (plain "Mod+D" [
-          (leaf "spawn" "${fuzzel}")
+          (leaf "spawn" [ "${qs}" "ipc" "call" "launcher" "toggle" ])
+        ])
+        # the launcher, ready for a command
+        (plain "Mod+Shift+D" [
+          (leaf "spawn" [ "${qs}" "ipc" "call" "launcher" "commandMode" ])
         ])
         (plain "Mod+Return" [
           (leaf "spawn" "${alacritty}")

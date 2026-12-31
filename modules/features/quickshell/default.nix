@@ -6,17 +6,23 @@
 
     # everything the bar runs, so it doesn't depend on what else is installed
     tools = with pkgs; [
+      alacritty # job output
       coreutils
+      fd
       gawk
       glib # gdbus
+      gnugrep
       iproute2
       kdePackages.kdeconnect-kde
+      libnotify # notify-send
       networkmanager # nmcli
+      pcmanfm
       pavucontrol
       procps
       python3
       systemd # busctl, udevadm, systemctl
       zenity
+      zsh # runs the jobs
       config.programs.niri.package
     ] ++ lib.optional laptop brightnessctl;
 

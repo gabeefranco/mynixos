@@ -7,17 +7,19 @@ Module {
 
     readonly property var player: Player.current
 
-    function shorten(text, length) {
-        return text.length > length ? text.slice(0, length - 1).replace(/\s+$/, "") + "…" : text;
-    }
+    property real room: 300  // width the bar has left for this chip
+    readonly property string full: player
+        ? [player.trackArtist, player.trackTitle].filter(part => part).join(" - ")
+        : ""
 
     visible: player !== null
     popout: "media"
     accent: Theme.magenta
     icon: player?.isPlaying ? "\u{f040a}" : "\u{f03e4}"
-    text: player
-        ? [shorten(player.trackArtist, 20), shorten(player.trackTitle, 30)].filter(part => part).join(" - ")
-        : ""
+    // only the icon when not even a few letters fit
+    maxTextWidth: Math.min(360, room - 45)
+    text: maxTextWidth >= 40 ? full : ""
+    tooltip: full
 
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
     onClicked: mouse => {
