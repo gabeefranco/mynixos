@@ -27,12 +27,12 @@
           start) ${startBar} ;;
           hide)
             ${qs} ipc call bar setVisible false >/dev/null 2>&1
-            pkill -x '\.?waybar(-wrapped)?' ;;
+            pkill -x '\.?waybar.*' ;;
           show)
             ${if config.niri.bar == "quickshell" then ''
               ${qs} ipc call bar setVisible true >/dev/null 2>&1 || ${startBar} >/dev/null 2>&1
             '' else ''
-              pgrep -x '\.?waybar(-wrapped)?' >/dev/null || setsid -f ${startBar} >/dev/null 2>&1
+              pgrep -x '\.?waybar.*' >/dev/null || setsid -f ${startBar} >/dev/null 2>&1
             ''} ;;
         esac
       '';

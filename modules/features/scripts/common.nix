@@ -358,8 +358,8 @@
       # os zsh abertos recarregam as cores e o prompt no TRAPUSR1 do .zshrc e o niri
       # relê a config
       ${qs} ipc call theme set "$theme" >/dev/null 2>&1
-      pkill -USR2 -x '\.?waybar(-wrapped)?'
-      pkill -RTMIN+8 -x '\.?waybar(-wrapped)?'  # atualiza o módulo custom/theme
+      pkill -USR2 -x '\.?waybar.*'
+      pkill -RTMIN+8 -x '\.?waybar.*'  # atualiza o módulo custom/theme
       pkill -USR1 -x zsh
       ${niri} msg action load-config-file >/dev/null 2>&1
       ${tmux} source-file "$HOME/.config/tmux/theme.conf" >/dev/null 2>&1
@@ -368,7 +368,7 @@
       # não esperar. As janelas são fechadas pelo niri, como pelo usuário, então ele
       # ainda pode avisar sobre uma página ou não fechar; nada é morto à força.
       # Sem terminal (clique na barra) a pergunta vai pelo fuzzel. Não é reaberto.
-      librewolf_running() { pgrep -u "$(id -u)" -x '\.?librewolf(-wrap|-wrapped|-bin)?' >/dev/null; }
+      librewolf_running() { pgrep -u "$(id -u)" -x '\.?librewolf.*' >/dev/null; }
       if librewolf_running; then
         msg="LibreWolf is running and must be closed to switch its theme."
         if [ -t 0 ]; then

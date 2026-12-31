@@ -173,7 +173,7 @@
           executable = true;
           text = ''
             #!/bin/sh
-            pkill -x '\.?waybar(-wrapped)?'
+            pkill -x '\.?waybar.*'
             ${waybar}
           '';
         };
