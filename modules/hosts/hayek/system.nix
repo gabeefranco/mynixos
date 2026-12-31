@@ -20,6 +20,7 @@
       toolchains
       apps
       media
+      mousepad
       services
       fonts
       scriptsCommon

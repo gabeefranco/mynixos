@@ -18,6 +18,7 @@
       toolchains
       apps
       media
+      mousepad
       services
       fonts
       rgb

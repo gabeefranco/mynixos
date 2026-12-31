@@ -82,6 +82,9 @@
         [UiSettings]
         ColorScheme=${kdeScheme variant}
 
+        [Icons]
+        Theme=${if variant == "dark" then "Qogir-Dark" else "Qogir-Light"}
+
       ''
       (group "Window" p.bg p.fg)
       (group "View" p.bg p.fg)

@@ -311,7 +311,7 @@
       "scripts/themeset" = script ''
       #!/bin/sh
       # themeset dark|light|toggle|status — troca o tema Solarized do shell, nvim, Xresources,
-      # alacritty, quickshell, waybar, niri, fuzzel, tmux, mpv, qimgv, LibreWolf, GTK e Qt.
+      # alacritty, quickshell, waybar, niri, fuzzel, tmux, mpv, qimgv, Mousepad, ícones, LibreWolf, GTK e Qt.
 
       current=$(cat "$HOME/.config/nvim/theme" 2>/dev/null)
 
@@ -341,6 +341,10 @@
       ${dconf} write /org/gnome/desktop/interface/color-scheme "'prefer-$theme'"
       # cores Solarized nos apps GTK3 e Qt
       ${dconf} write /org/gnome/desktop/interface/gtk-theme "'solarized-$theme'"
+      # ícones Qogir e as cores de sintaxe do Mousepad
+      if [ "$theme" = dark ]; then icons=Qogir-Dark; else icons=Qogir-Light; fi
+      ${dconf} write /org/gnome/desktop/interface/icon-theme "'$icons'"
+      ${dconf} write /org/xfce/mousepad/preferences/view/color-scheme "'solarized-$theme'"
 
       # Xresources dos apps X11 já abertos
       [ -n "$DISPLAY" ] && ${xrdb} -merge "$HOME/.Xresources" >/dev/null 2>&1
