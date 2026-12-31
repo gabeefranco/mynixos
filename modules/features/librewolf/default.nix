@@ -74,6 +74,12 @@
           [ -f "$f" ] || continue
           ${lib.getExe pkgs.gnused} "/extensions\.activeThemeID/s/{[^}]*}/$id/" "$f" > "$f.tmp" && mv -f "$f.tmp" "$f"
         done
+        # an existing profile keeps its old theme: without this pref LibreWolf
+        # takes the default one again. Only sticks while LibreWolf is closed.
+        for f in "${config.xdg.configHome}"/librewolf/librewolf/*/prefs.js; do
+          [ -f "$f" ] || continue
+          ${lib.getExe pkgs.gnused} -i '/"browser\.migration\.version"/d' "$f"
+        done
       '';
     };
   };
