@@ -2,6 +2,7 @@
   flake.homeModules.niri = {config, lib, pkgs, ...}:
   let
     awwwDaemon = lib.getExe' pkgs.awww "awww-daemon";
+    awww = lib.getExe' pkgs.awww "awww";
     niri = lib.getExe config.programs.niri.package;
     qs = lib.getExe config.programs.quickshell.package;
 
@@ -40,6 +41,8 @@
     config.programs.niri.config = lib.mkOrder 100 (with inputs.niri.lib.kdl; [
       # Startup
       (leaf "spawn-at-startup" "${awwwDaemon}")
+      # wait for the daemon, then set the wallpaper (cropped to fill each monitor)
+      (leaf "spawn-sh-at-startup" "until ${awww} query >/dev/null 2>&1; do sleep 0.1; done; ${awww} img ${./wallpaper.jpg}")
       (leaf "spawn-sh-at-startup" "~/.config/niri/bar.sh start")
       # fullscreen mode doesn't survive a restart
       (leaf "spawn-sh-at-startup" "[ -e ~/.config/niri/fullscreen.kdl ] && rm -f ~/.config/niri/fullscreen.kdl && ${niri} msg action load-config-file")
