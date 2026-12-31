@@ -68,6 +68,7 @@
         # building
         gcc
         gnumake
+        cmake
         sccache
         tree-sitter
         argagg
