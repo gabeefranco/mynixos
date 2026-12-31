@@ -11,6 +11,8 @@
       bat
       fd
       ripgrep
+      killall
+      file
     ];
   };
 }

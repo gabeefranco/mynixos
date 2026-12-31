@@ -7,6 +7,9 @@
     # trash, and mounting drives and phones, in pcmanfm
     services.gvfs.enable = true;
 
+    # open folders (e.g. from the browser's downloads) in pcmanfm
+    xdg.mime.defaultApplications."inode/directory" = "pcmanfm.desktop";
+
     # for AppImages such as LearnHarness
     programs.appimage = {
       enable = true;

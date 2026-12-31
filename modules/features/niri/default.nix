@@ -14,6 +14,23 @@
       # niri-flake's own niri-stable is too old for blur
       package = pkgs.niri;
     };
+
+    # the GNOME portal's file chooser needs Nautilus, so use LXQt's, which is
+    # built on libfm-qt like PCManFM-Qt
+    xdg.portal = {
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.lxqt.xdg-desktop-portal-lxqt
+      ];
+      # replaces niri's niri-portals.conf, so its defaults are repeated here
+      config.niri = {
+        default = ["gnome" "gtk"];
+        "org.freedesktop.impl.portal.FileChooser" = ["lxqt"];
+        "org.freedesktop.impl.portal.Access" = ["gtk"];
+        "org.freedesktop.impl.portal.Notification" = ["gtk"];
+        "org.freedesktop.impl.portal.Secret" = ["gnome-keyring"];
+      };
+    };
   };
 
   # host.kdl comes from niriDesktop or niriLaptop
