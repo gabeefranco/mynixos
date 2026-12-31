@@ -41,14 +41,12 @@ A feature with only system settings publishes just `flake.nixosModules.foo`.
 
 ## Testing
 
-**Run `git add` on your changes before any evaluation, build or VM run.** The flake sees only files tracked by git, so import-tree silently skips a new file (module or asset) until it is added: a build can succeed without your change in it.
+**Do not build to check your changes** (`nixos-rebuild build`, `nix build`, `nix-build`). The user runs `nixos-rebuild switch` anyway, so a build of yours would be a second one. The user always builds and reports any errors back; say that your change has not been built.
+
+**Run `git add` on your changes before handing over.** The flake sees only files tracked by git, so import-tree silently skips a new file (module or asset) until it is added: a build can succeed without your change in it.
 
 ```bash
 git add <files you changed>
-nixos-rebuild build --flake .#hayek
-nixos-rebuild build --flake .#mises
 ```
-
-A change is verified when every host that imports it builds. Changes to `modules/system/` or to a shared feature mean both.
 
 Applying a configuration (`nixos-rebuild switch`) changes the running machine: leave it to the user.
