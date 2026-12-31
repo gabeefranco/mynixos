@@ -10,7 +10,7 @@
     services.syncthing.enable = true;
     services.kdeconnect = {
       enable = true;
-      indicator = true;
+      indicator = false;
     };
   };
 }

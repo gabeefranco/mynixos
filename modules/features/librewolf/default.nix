@@ -28,6 +28,9 @@
         "sidebar.revamp" = true;
         "sidebar.verticalTabs" = true;
 
+        # reopen the previous session's windows and tabs
+        "browser.startup.page" = 3;
+
         "extensions.activeThemeID" = themes.${config.theme.variant or "dark"};
 
         # carried over from your profile

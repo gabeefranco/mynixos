@@ -10,10 +10,12 @@
     chromium = lib.getExe pkgs.chromium;
     cliphist = lib.getExe pkgs.cliphist;
     curl = lib.getExe pkgs.curl;
+    fuzzel = lib.getExe pkgs.fuzzel;
     fzf = lib.getExe pkgs.fzf;
     gimp = lib.getExe pkgs.gimp;
     dconf = lib.getExe pkgs.dconf;
     niri = lib.getExe pkgs.niri;
+    jq = lib.getExe pkgs.jq;
     nmcli = lib.getExe' pkgs.networkmanager "nmcli";
     notifySend = lib.getExe pkgs.libnotify;
     python = lib.getExe pkgs.python3;
@@ -338,9 +340,6 @@
       # cores Solarized nos apps GTK3 e Qt
       ${dconf} write /org/gnome/desktop/interface/gtk-theme "'solarized-$theme'"
 
-      # tema do próprio navegador; vale na próxima vez que o LibreWolf abrir
-      [ -x "$HOME/.config/librewolf/set-theme.sh" ] && "$HOME/.config/librewolf/set-theme.sh" "$theme"
-
       # Xresources dos apps X11 já abertos
       [ -n "$DISPLAY" ] && ${xrdb} -merge "$HOME/.Xresources" >/dev/null 2>&1
 
@@ -358,6 +357,37 @@
       pkill -USR1 -x zsh
       ${niri} msg action load-config-file >/dev/null 2>&1
       ${tmux} source-file "$HOME/.config/tmux/theme.conf" >/dev/null 2>&1
+
+      # tema do próprio LibreWolf: só troca com ele fechado. Fica no fim para o resto
+      # não esperar. As janelas são fechadas pelo niri, como pelo usuário, então ele
+      # ainda pode avisar sobre uma página ou não fechar; nada é morto à força.
+      # Sem terminal (clique na barra) a pergunta vai pelo fuzzel. Não é reaberto.
+      librewolf_running() { pgrep -u "$(id -u)" -x '\.?librewolf(-wrap|-wrapped|-bin)?' >/dev/null; }
+      if librewolf_running; then
+        msg="LibreWolf is running and must be closed to switch its theme."
+        if [ -t 0 ]; then
+          printf '%s Close it? [y/N] ' "$msg"
+          read -r answer
+        else
+          answer=$(printf 'No\nYes\n' | ${fuzzel} --dmenu --lines 2 --width 60 --mesg "$msg" --prompt "Close it? ")
+        fi
+        case "$answer" in
+          [Yy]|[Yy]es)
+            for id in $(${niri} msg -j windows | ${jq} -r '.[] | select((.app_id // "") | test("librewolf"; "i")) | .id'); do
+              ${niri} msg action close-window --id "$id"
+            done
+            # 30 s para responder a um aviso; antes de sair, ele regravaria o prefs.js
+            i=0
+            while librewolf_running && [ "$i" -lt 150 ]; do sleep 0.2; i=$((i + 1)); done ;;
+        esac
+      fi
+      if [ -x "$HOME/.config/librewolf/set-theme.sh" ]; then
+        "$HOME/.config/librewolf/set-theme.sh" "$theme"
+        if librewolf_running; then
+          echo "themeset: LibreWolf is still open; its theme was not switched" >&2
+          [ -t 2 ] || ${notifySend} themeset "LibreWolf is still open; its theme was not switched"
+        fi
+      fi
       exit 0
       '';
 
