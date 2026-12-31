@@ -8,7 +8,13 @@
     services.gvfs.enable = true;
 
     # open folders (e.g. from the browser's downloads) in pcmanfm
-    xdg.mime.defaultApplications."inode/directory" = "pcmanfm.desktop";
+    xdg.mime.defaultApplications = {
+      "inode/directory" = "pcmanfm.desktop";
+      "text/html" = "librewolf.desktop";
+      "application/xhtml+xml" = "librewolf.desktop";
+      "x-scheme-handler/http" = "librewolf.desktop";
+      "x-scheme-handler/https" = "librewolf.desktop";
+    };
 
     # for AppImages such as LearnHarness
     programs.appimage = {
