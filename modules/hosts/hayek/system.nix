@@ -17,6 +17,7 @@
       librewolf
       nvim
       devenv
+      toolchains
       apps
       services
       fonts

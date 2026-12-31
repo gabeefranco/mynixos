@@ -49,7 +49,7 @@ It covers niri, both bars, Alacritty, tmux, Neovim, fuzzel, zsh, Xresources, GTK
 - **zsh** with autosuggestions, syntax highlighting, a custom prompt, zoxide and fzf.
 - **tmux** with a `C-a` prefix, session restore (resurrect and continuum) and seamless navigation with Neovim.
 - **Neovim** through [nixvim](https://github.com/nix-community/nixvim): Telescope, Harpoon, nvim-tree, Treesitter, completion, and LSP for Lua, Python, TypeScript, Tailwind, Astro, Java and C/C++. Language servers come from nixpkgs, not Mason.
-- **devenv** for per-project toolchains.
+- Global JDK 21 (with Maven and Gradle), Node.js 24 and Go, with **devenv** for per-project toolchains.
 
 ### Apps and services
 
